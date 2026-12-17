@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktab bufeti</title>
+
+<style>
+:root {
+    --green: #159447;
+    --black: #17221b;
+    --gray: #68736c;
+    --border: #d9dfda;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--white);
+    color: var(--black);
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+header {
+    margin-bottom: 22px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.heading p {
+    color: var(--gray);
+    font-size: 17px;
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dots {
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #cbd1cd;
+}
+
+.dot:nth-child(2) {
+    background: #929a95;
+}
+
+.dot:nth-child(3) {
+    background: #414943;
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 18px 14px 45px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: #929a95;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--black);
+}
+
+.clock {
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 14px 20px;
+    color: var(--black);
+    font-weight: bold;
+    white-space: nowrap;
+}
+.main {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 20px;
+}
+.panel {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 17px;
+    background: white;
+}
+.panel h2 {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 18px;
+    font-size: 23px;
+    color: var(--black);
+}
+.panel-content {
+    padding: 17px;
+}
+.products {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
+}
+.product {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px 15px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s;
+}
+
+.product:hover {
+    border-color: #929a95;
+}
+
+.product h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.counter button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--black);
+    border-radius: 9px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.counter button:hover {
+    background: #f0f2f0;
+}
+
+.quantity {
+    min-width: 28px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* JAMI VA BUYURTMA */
+
+.total {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.total-price {
+    color: var(--green);
+}
+
+.order-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: #107b39;
+}
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--black);
+    text-align: center;
+}
+.requirements {
+    list-style: none;
+}
+
+.requirements li {
+    padding: 7px 0;
+    line-height: 1.5;
+}
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    padding: 8px 0;
+    line-height: 1.5;
+}
+
+.number {
+    display: inline-flex;
+    width: 27px;
+    height: 27px;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f0;
+    color: var(--black);
+    border-radius: 50%;
+    font-weight: bold;
+    margin-right: 10px;
+}
+.git-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.git-number {
+    background: #f0f2f0;
+    color: var(--black);
+    border-radius: 50%;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.git-code {
+    color: var(--green);
+    font-weight: bold;
+}
+.score-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+.score-box h3 {
+    color: var(--black);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.score-box p {
+    line-height: 1.9;
+}
+footer {
+    text-align: center;
+    color: var(--gray);
+    padding: 20px;
+    font-size: 14px;
+}
+@media (max-width: 850px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .header-tools {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .search-box {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .search-box {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .total {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+
+    <div class="heading">
+        <h1>Maktab bufeti</h1>
+        <p>JavaScript bilan interaktiv sahifa</p>
+    </div>
+
+    <div class="header-tools">
+
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Mahsulot qidirish..."
+            >
+        </div>
+
+        <div class="clock" id="clock">
+            00:00:00
+        </div>
+
+    </div>
+</header>
+<div class="main">
+<section>
+    <div class="panel">
+
+        <h2>Mahsulotlar</h2>
+
+        <div class="panel-content">
+
+            <div class="products" id="products">
+            </div>
+
+            <div class="total">
+                <span>Jami:</span>
+                <span class="total-price" id="totalPrice">
+                    0 so'm
+                </span>
+            </div>
+
+            <button class="order-btn" id="orderButton">
+                Buyurtma berish
+            </button>
+
+            <div class="message" id="orderMessage"></div>
+
+        </div>
+
+    </div>
+    <div class="panel">
+
+        <h2>Talablar</h2>
+
+        <div class="panel-content">
+
+            <ul class="requirements">
+                <li>Sayt ikkita asosiy qismga bo'lingan.</li>
+                <li>Menyuda 4 ta mahsulot mavjud.</li>
+                <li>+ va − tugmalari ishlaydi.</li>
+                <li>Jami narx avtomatik hisoblanadi.</li>
+                <li>Qidiruv maydoni ishlaydi.</li>
+                <li>Soat real vaqtda ishlaydi.</li>
+                <li>Buyurtma tasdiqlanadi.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+<section>
+    <div class="panel">
+
+        <h2>JavaScript imkoniyatlari</h2>
+
+        <div class="panel-content">
+
+            <ul class="info-list">
+
+                <li>
+                    <span class="number">1</span>
+                    Obyekt {nom, narx, soni} bilan ishlash.
+                </li>
+
+                <li>
+                    <span class="number">2</span>
+                    Massiv map filter reduce metodlari bilan ishlash.
+                </li>
+
+                <li>
+                    <span class="number">3</span>
+                    Funksiya parametrlari bilan ishlash.
+                </li>
+
+                <li>
+                    <span class="number">4</span>
+                    DOM bilan ishlash.
+                </li>
+
+                <li>
+                    <span class="number">5</span>
+                    date buyertma sanasi.
+                </li>
+
+                <li>
+                    <span class="number">6</span>
+                    Vaqt sentinterval bilan soat
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+    <div class="panel">
+
+        <h2>Git bilan ishlash</h2>
+
+        <div class="panel-content">
+
+            <div class="git-step">
+                <span class="git-number">1</span>
+                <span>
+                    <span class="git-code">git init</span>
+                    — Repo yaratish
+                </span>
+            </div>
+
+            <div class="git-step">
+                <span class="git-number">2</span>
+                <span>
+                    <span class="git-code">git add .</span>
+                    va
+                    <span class="git-code">git commit</span>
+                </span>
+            </div>
+
+            <div class="git-step">
+                <span class="git-number">3</span>
+                <span>
+                    GitHub'ga
+                    <span class="git-code">push</span>
+                    qilish
+                </span>
+            </div>
+
+            <div class="git-step">
+                <span class="git-number">4</span>
+                <span>Kamida 3 ta commit qilish</span>
+            </div>
+
+            <div class="git-step">
+                <span class="git-number">5</span>
+                <span>
+                    <span class="git-code">README.md</span>
+                    yoziladi
+                </span>
+            </div>
+
+            <div class="git-step">
+                <span class="git-number">6</span>
+                <span>Havola topshiriladi</span>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="panel">
+
+        <div class="panel-content">
+
+            <div class="score-box">
+
+                <h3>Baholanadi</h3>
+                <p>
+                    Kod takrorlanmaydi.
+                    <br>
+                    O'zgaruvchi nomlari mazmunli.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+<footer>
+    Maktab bufeti | JavaScript interaktiv loyiha
+</footer>
+<script>
+const products = [
+    {
+        id: 1,
+        name: "Sendvich",
+        price: 12000,
+        quantity: 0
+    },
+    {
+        id: 2,
+        name: "Sharbat",
+        price: 8000,
+        quantity: 0
+    },
+    {
+        id: 3,
+        name: "Bulochka",
+        price: 5000,
+        quantity: 0
+    },
+    {
+        id: 4,
+        name: "Yogurt",
+        price: 7000,
+        quantity: 0
+    }
+];
+function formatPrice(price) {
+    return price.toLocaleString("uz-UZ") + " so'm";
+}
+function renderProducts() {
+    const container = document.getElementById("products");
+    container.innerHTML = products.map(product => `
+        <div class="product">
+            <div>
+                <h3>${product.name}</h3>
+                <p class="price">
+                    ${formatPrice(product.price)}
+                </p>
+            </div>
+            <div class="counter">
+                <button
+                    class="minus"
+                    data-id="${product.id}"
+                >−</button>
+                <span class="quantity">
+                    ${product.quantity}
+                </span>
+                <button
+                    class="plus"
+                    data-id="${product.id}"
+                >+</button>
+            </div>
+        </div>
+    `).join("");
+}
+function calculateTotal() {
+    return products.reduce((total, product) => {
+        return total + product.price * product.quantity;
+    }, 0);
+}
+function updatePage() {
+    renderProducts();
+    document.getElementById("totalPrice").textContent =
+        formatPrice(calculateTotal());
+}
+function changeQuantity(productId, amount) {
+    const product = products.find(
+        item => item.id === productId
+    );
+    if (!product) return;
+    product.quantity = Math.max(
+        0,
+        product.quantity + amount
+    );
+    updatePage();
+
+}
+document.getElementById("products").addEventListener(
+    "click",
+    function(event) {
+
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const productId = Number(button.dataset.id);
+
+        if (button.classList.contains("plus")) {
+            changeQuantity(productId, 1);
+        }
+
+        if (button.classList.contains("minus")) {
+            changeQuantity(productId, -1);
+        }
+
+    }
+);
+function searchProducts() {
+
+    const searchValue = document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    document.querySelectorAll(".product").forEach(card => {
+
+        const productName = card
+            .querySelector("h3")
+            .textContent
+            .toLowerCase();
+        card.style.display =
+            productName.includes(searchValue)
+                ? "flex"
+                : "none";
+
+    });
+}
+document.getElementById("searchInput")
+    .addEventListener("input", searchProducts);
+function placeOrder() {
+    const selectedProducts = products.filter(
+        product => product.quantity > 0
+    );
+    const message = document.getElementById("orderMessage");
+    message.style.display = "block";
+    if (selectedProducts.length === 0) {
+        message.textContent =
+            "Iltimos, avval mahsulot tanlang!";
+        return;
+    }
+    message.textContent =
+        "Buyurtmangiz qabul qilindi!";
+    products.forEach(product => {
+        product.quantity = 0;
+    });
+    updatePage();
+    document.getElementById("searchInput").value = "";
+}
+document.getElementById("orderButton")
+    .addEventListener("click", placeOrder);
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("uz-UZ");
+}
+setInterval(updateClock, 1000);
+updateClock();
+updatePage();
+</script>
+</body>
+</html>
+
